@@ -1,6 +1,6 @@
 # Synchromesh
 
-Desktop client for Transmission servers. C#, .NET 10, Avalonia 12.1.x with Material.Avalonia, MVVM (CommunityToolkit.Mvvm),
+Desktop client for Transmission servers. C# 15, .NET 11, Avalonia 12.2.x with Material.Avalonia, MVVM (CommunityToolkit.Mvvm),
 Simple Injector for DI. macOS (Apple Silicon), Windows (x64, ARM64) and Linux (x64, ARM64). Speaks only the modern protocol:
 JSON-RPC 2.0 with snake_case names, Transmission 4.1.0+ (rpc_version_semver >= 6.0.0). Spec:
 https://github.com/transmission/transmission/blob/main/docs/rpc-spec.md
@@ -37,12 +37,15 @@ Always build and run the tests after a change. If your tooling does not open `.s
   `TorrentDetailsView`); panels that need several view models (`ToolbarView`, `TorrentListView`, `SidebarView`) get
   `MainWindowViewModel`. View-only code (selection sync, flyout closing, focus) lives in the panel's code-behind.
 - Platform-specific code lives in Synchro.Platform.* behind Core interfaces (`ICredentialStore`, `INotifier`). Only
-  `CompositionRoot` and `Program` know platforms: `Synchro.Platform.Windows` targets `net10.0-windows10.0.19041.0` (toasts
+  `CompositionRoot` and `Program` know platforms: `Synchro.Platform.Windows` targets `net11.0-windows10.0.19041.0` (toasts
   via the Windows SDK projections), so `Synchro.Desktop` switches to that TFM and references it only for `win-*` runtime
   identifiers, and `CompositionRoot` registers it under `#if WINDOWS`. No `#if` or OS checks anywhere else.
 
 ## Conventions
 
+- Runtime async is on for every project (`Features` `runtime-async=on` in `Directory.Build.props`, .NET 11): async
+  methods have no compiler state machines. `async void` handlers still get one (the runtime doesn't cover them).
+  Opt a project out with `<UseRuntimeAsync>false</UseRuntimeAsync>` if a library or tool misbehaves.
 - SOLID, small interfaces, constructor injection. Singletons for app-wide services, transient for dialog view models.
 - View models use `[ObservableProperty]` / `[RelayCommand]`; validation via `ObservableValidator`.
 - Compiled bindings are on by default: every XAML file needs `x:DataType`. Avalonia 12 APIs: drag and drop
@@ -192,7 +195,18 @@ change it, then what is still open.
   widths, kept at construction; Name is star again). The header doesn't expose its column: it's found by `column.Header == header.Content`. Header
   clicks can be tested headlessly (`window.MouseDown/MouseUp`, twice for a double-click).
 - **Details panel** for the one selected torrent, via `ITorrentDetailsFeed.Watch(hash)`: one extra `torrent_get` per
-  poll; `files`/`file_stats` only while the Files tab shows. Tabs: General; Trackers (Add trackers… gives each new
+  poll; `files`/`file_stats` only while the Files tab shows. Trackers, Peers and Files are DataGrids with the same
+  behaviour as the torrent list (`DataGrid.table` style in AppStyles, `Controls/GridColumns` for sort clicks, fit,
+  header menu and widths, `SortHeader` bound to a `TableSort`). Sorting is the view models' (`TableSort` keyed by
+  the column `Tag`; `TrackerItemViewModel`/`PeerItemViewModel`/`FilesViewModel.Columns`, `Order(...)`,
+  `TableSorting`): rows are kept by key and put in order with `RowOrder.Apply` (remove + insert, one Reset past
+  `MaxSteps`, never Move). Defaults: trackers by tier, peers fastest download first, files by name. Tracker edits
+  send each tier in tracker-id order, whatever the table shows. Files is a tree in the grid (TreeDataGrid for
+  Avalonia 12 needs a paid Avalonia licence, so not used): `Rows` are the visible nodes, the Name column draws
+  indent, arrow and checkbox, each folder's contents are sorted with folders first; Rename is a per-row menu
+  (`LoadingRow`), only where renaming works; Done/Progress columns hide in the Add dialog (code-behind, columns
+  can't bind). Sorts saved as `AppSettings.TableSorts` and widths as `TableColumnWidths` (keys trackers, peers,
+  files), restored by `MainWindowViewModel`, widths collected by `TorrentDetailsView` when the window closes. Tabs: General; Trackers (Add trackers… gives each new
   address its own tier; remove asks first); Peers; Files (wanted, priority, right-click Rename…; no menu in the Add
   dialog); Options (limits, priority, peers, seeding by ratio/idle, sequential download; Apply/Revert so the 2 s
   details poll never overwrites edits).

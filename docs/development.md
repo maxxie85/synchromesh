@@ -2,7 +2,7 @@
 
 ## Build, test, run
 
-Needs the .NET 10 SDK (`global.json` pins 10.0.100 with roll-forward).
+Needs the .NET 11 SDK (`global.json` pins 11.0.100 with roll-forward).
 
     dotnet build Synchromesh.slnx
     dotnet test tests/Synchro.Tests
@@ -26,7 +26,7 @@ The macOS package is self-contained and ad-hoc signed: `codesign` and `hdiutil` 
 version and checksum). To check on a Mac what CI produces: `MACOS_SIGNER=rcodesign build/macos/package.sh 1.0.0`
 (with rcodesign on the PATH); the script then verifies the seal with Apple's `codesign`. The Windows setup needs
 `makensis` (NSIS 3). Publishing for a `win-*` runtime switches `Synchro.Desktop` to the Windows build of .NET
-(`net10.0-windows10.0.19041.0`) and adds `Synchro.Platform.Windows`; other builds stay `net10.0`.
+(`net11.0-windows10.0.19041.0`) and adds `Synchro.Platform.Windows`; other builds stay `net11.0`.
 
 ## Screenshots
 

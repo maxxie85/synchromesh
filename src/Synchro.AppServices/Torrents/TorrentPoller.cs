@@ -20,7 +20,7 @@ public sealed class TorrentPoller : ITorrentPoller, ITorrentDetailsFeed, IDispos
     private int _forceFullRefresh; // 0 or 1; read and cleared atomically
     private volatile DetailsRequest? _details;
     private readonly object _refreshGate = new();
-    private HashSet<string> _refreshHashes = new(StringComparer.Ordinal);
+    private HashSet<string> _refreshHashes = [with(StringComparer.Ordinal)];
     private int _fileNamesStale; // 0 or 1: set by any refresh request (an action may have renamed files)
 
     // The watched torrent's file names, from the last NamesAndProgress fetch; only touched by the polling loop.
@@ -70,7 +70,7 @@ public sealed class TorrentPoller : ITorrentPoller, ITorrentDetailsFeed, IDispos
         {
             if (_refreshHashes.Count == 0) return [];
             var taken = _refreshHashes;
-            _refreshHashes = new HashSet<string>(StringComparer.Ordinal);
+            _refreshHashes = [with(StringComparer.Ordinal)];
             return taken;
         }
     }

@@ -127,7 +127,7 @@ for it once each time it starts.
 
 ## Building from source
 
-You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+You need the [.NET 11 SDK](https://dotnet.microsoft.com/download).
 
 ```bash
 git clone https://github.com/maxxie85/synchromesh.git
