@@ -20,10 +20,9 @@ public enum ConnectionFailure
     Unknown,
 }
 
-public abstract record ConnectionTestResult
+/// <summary>Closed: a result is either a success or a failure, so switch expressions over it need no fallback arm.</summary>
+public closed record ConnectionTestResult
 {
-    private ConnectionTestResult() { }
-
     /// <param name="ServerVersion">Transmission's own version for display ("4.1.3").</param>
     /// <param name="Capabilities">From the RPC version: what the client may use, and whether to warn.</param>
     public sealed record Success(string ServerVersion, ServerCapabilities Capabilities) : ConnectionTestResult;

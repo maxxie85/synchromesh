@@ -32,7 +32,7 @@ public static class RowOrder
     // below it shifts a place. Null when there are more than MaxSteps.
     private static List<Action<IList<T>>>? Steps<T>(List<T> current, IReadOnlyList<T> target) where T : class
     {
-        var wanted = new HashSet<T>(target, ReferenceEqualityComparer.Instance);
+        HashSet<T> wanted = [with(ReferenceEqualityComparer.Instance), .. target];
         var steps = new List<Action<IList<T>>>();
 
         // Rows that are gone.

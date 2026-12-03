@@ -1,9 +1,11 @@
 <Project>
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <LangVersion>latest</LangVersion>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <Deterministic>true</Deterministic>
+    <!-- Runtime async (.NET 11): the runtime suspends and resumes async methods instead of compiler-generated state
+         machines. Shorter live stack traces, less overhead. Opt out per project with <UseRuntimeAsync>false</UseRuntimeAsync>. -->
+    <Features>$(Features);runtime-async=on</Features>
   </PropertyGroup>
 </Project>

@@ -80,10 +80,6 @@ public sealed class ConnectionService : IConnectionService, IDisposable
             case ConnectionTestResult.Failure failure:
                 SetStatus(new ConnectionStatus(ConnectionState.Failed, Message: failure.Message));
                 break;
-
-            default:
-                SetStatus(new ConnectionStatus(ConnectionState.Failed, Message: "Unknown connection result."));
-                break;
         }
     }
 

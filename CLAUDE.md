@@ -1,6 +1,6 @@
 # Synchromesh
 
-Desktop client for Transmission servers. C#, .NET 10, Avalonia 12.1.x with Material.Avalonia, MVVM (CommunityToolkit.Mvvm),
+Desktop client for Transmission servers. C# 15, .NET 11, Avalonia 12.2.x with Material.Avalonia, MVVM (CommunityToolkit.Mvvm),
 Simple Injector for DI. macOS (Apple Silicon), Windows (x64, ARM64) and Linux (x64, ARM64). Speaks only the modern protocol:
 JSON-RPC 2.0 with snake_case names, Transmission 4.1.0+ (rpc_version_semver >= 6.0.0). Spec:
 https://github.com/transmission/transmission/blob/main/docs/rpc-spec.md
@@ -37,12 +37,15 @@ Always build and run the tests after a change. If your tooling does not open `.s
   `TorrentDetailsView`); panels that need several view models (`ToolbarView`, `TorrentListView`, `SidebarView`) get
   `MainWindowViewModel`. View-only code (selection sync, flyout closing, focus) lives in the panel's code-behind.
 - Platform-specific code lives in Synchro.Platform.* behind Core interfaces (`ICredentialStore`, `INotifier`). Only
-  `CompositionRoot` and `Program` know platforms: `Synchro.Platform.Windows` targets `net10.0-windows10.0.19041.0` (toasts
+  `CompositionRoot` and `Program` know platforms: `Synchro.Platform.Windows` targets `net11.0-windows10.0.19041.0` (toasts
   via the Windows SDK projections), so `Synchro.Desktop` switches to that TFM and references it only for `win-*` runtime
   identifiers, and `CompositionRoot` registers it under `#if WINDOWS`. No `#if` or OS checks anywhere else.
 
 ## Conventions
 
+- Runtime async is on for every project (`Features` `runtime-async=on` in `Directory.Build.props`, .NET 11): async
+  methods have no compiler state machines. `async void` handlers still get one (the runtime doesn't cover them).
+  Opt a project out with `<UseRuntimeAsync>false</UseRuntimeAsync>` if a library or tool misbehaves.
 - SOLID, small interfaces, constructor injection. Singletons for app-wide services, transient for dialog view models.
 - View models use `[ObservableProperty]` / `[RelayCommand]`; validation via `ObservableValidator`.
 - Compiled bindings are on by default: every XAML file needs `x:DataType`. Avalonia 12 APIs: drag and drop

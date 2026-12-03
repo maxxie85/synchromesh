@@ -564,7 +564,6 @@ public sealed class TransmissionClient(TransmissionConnection connection, Server
             AddTorrentSource.Magnet magnet => new AddParams(magnet.Link, null, request.DownloadDirectory, request.Paused),
             AddTorrentSource.Url url => new AddParams(url.Address.ToString(), null, request.DownloadDirectory, request.Paused),
             AddTorrentSource.TorrentFile file => new AddParams(null, Convert.ToBase64String(file.Content), request.DownloadDirectory, request.Paused),
-            _ => throw new ArgumentException("Unknown torrent source.", nameof(request)),
         };
 
         // Only sent when asked for, so the server's own default applies otherwise.

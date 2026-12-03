@@ -2,11 +2,12 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Synchro.Core.Torrents;
 
-/// <summary>Where a new torrent comes from. One shape for every entry point: dialog, drop, paste, OS activation.</summary>
-public abstract record AddTorrentSource
+/// <summary>
+/// Where a new torrent comes from. One shape for every entry point: dialog, drop, paste, OS activation.
+/// Closed: these three are the only kinds, so a switch expression over them needs no fallback arm.
+/// </summary>
+public closed record AddTorrentSource
 {
-    private AddTorrentSource() { }
-
     /// <param name="Link">The full magnet link.</param>
     /// <param name="DisplayName">The link's `dn` (display name) parameter, when it has one.</param>
     public sealed record Magnet(string Link, string? DisplayName) : AddTorrentSource;

@@ -12,9 +12,9 @@ About > License texts, and next to the app in both installers).
 
 | Component | License | Notes |
 |---|---|---|
-| Avalonia 12.1.4 (+ Native, Skia, HarfBuzz, Win32, X11, FreeDesktop, Remote.Protocol) | MIT | |
+| Avalonia 12.2.1 (+ Native, Skia, HarfBuzz, Win32, X11, FreeDesktop, Remote.Protocol) | MIT | |
 | Avalonia.Controls.DataGrid 12.1.2 | MIT | The torrent list (separate repository, same project and license as Avalonia) |
-| Material.Avalonia 3.21.0 (+ Material.Avalonia.DataGrid) | MIT | Embeds the **Roboto** font: Apache 2.0 |
+| Material.Avalonia 3.22.0 (+ Material.Avalonia.DataGrid) | MIT | Embeds the **Roboto** font: Apache 2.0 |
 | Material.Icons / Material.Icons.Avalonia 3.0.2 | MIT | Icon artwork from Material Design Icons (Pictogrammers): Apache 2.0 |
 | CommunityToolkit.Mvvm 8.4.2 | MIT | |
 | Simple Injector 5.6.0 | MIT | |
@@ -23,7 +23,7 @@ About > License texts, and next to the app in both installers).
 | Native libraries inside libSkiaSharp and libHarfBuzzSharp (FreeType, libpng, libjpeg-turbo, libwebp, expat, zlib, …) | FreeType License, zlib, BSD, MIT and others | All builds; their notices are in SkiaSharp's THIRD-PARTY-NOTICES, included in ours |
 | ANGLE (Avalonia.Angle.Windows.Natives) | BSD-3-Clause | Windows builds only |
 | Microsoft.Windows.SDK.NET projection | Windows SDK license | Windows builds only; redistributable with apps, not open source |
-| .NET 10 runtime (self-contained) | MIT | Plus the runtime's own third-party notices (zlib, etc.), included |
+| .NET 11 runtime (self-contained) | MIT | Plus the runtime's own third-party notices (zlib, etc.), included |
 
 Build and test only (not shipped): xunit (Apache 2.0), NSubstitute (BSD-3-Clause), Microsoft.NET.Test.Sdk (MIT),
 Avalonia.Headless (MIT, for the README screenshots), NSIS (zlib; its installer stub has no notice requirement), rcodesign (MPL 2.0), libdmg-hfsplus and hfsprogs (GPL).
