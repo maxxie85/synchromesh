@@ -46,7 +46,7 @@ pictures. The demo data is in `tools/Synchro.Screenshots/DemoServer.cs`; what ge
 - **A version tag** (`v1.2.0`, or `v1.3.0-beta.1` for a pre-release): build, test, check the changelog, package
   macOS arm64, Windows x64 and ARM64, and Linux x64 and ARM64, and publish a GitHub release with the packages
   attached (`build/ci/github-release.sh`). The release notes (`build/ci/release-notes.sh`) are that version's section
-  of [CHANGELOG.md](../CHANGELOG.md), followed by install instructions; a tag without a section fails before
+  of [CHANGELOG.md](../CHANGELOG.md) and nothing else (installing is explained in the README); a tag without a section fails before
   packaging. Releases from tags with a suffix (`-beta.1`) are marked as pre-releases. Nothing needs configuring: the
   release job gets `contents: write` for the built-in token.
 

@@ -127,6 +127,10 @@ Regenerate after visible UI changes.
 
 - Do not name a test helper `Raise`: it shadows NSubstitute's `Raise.Event`. Use `Publish`.
 - Do not name a test helper after a type it returns (`Torrent(...)`); use `MakeTorrent`.
+- Style a Material control through its own properties, not its template parts: a value the template sets (a
+  `TemplateBinding`) wins over a `/template/` style. Material.Avalonia 3.22.1 bound the ToggleSwitch label's Margin to
+  `Padding` and silently undid our spacing; it's now `Padding` on `ToggleSwitch` (`AppStylesMarkupTests`). After a
+  Material update, compare the regenerated screenshots with the old ones.
 - Fluent's `ProgressBar` has a large built-in MinWidth; set `MinWidth="0"` or it overlaps neighbouring columns.
 - Text with `TextTrimming` never trims inside a horizontal `StackPanel` (it offers unlimited width), so it runs into the
   next column. Put icons and text in a `DockPanel` (`HorizontalSpacing`), text last, so it gets the width that's left.
@@ -288,6 +292,12 @@ change it, then what is still open.
   only real mouse events; reproduce by posting NSEvents to the app itself (`[NSApp postEvent:atStart:]`) while
   running `/usr/bin/sample <pid>` from outside. `SYNCHROMESH_RENDERER=metal` brings Metal back to test a newer Avalonia. Confirmed by the owner in daily use (2026-10-20): no
   stalls with OpenGL. Retested on Avalonia 12.1.4: Metal still stalls on every click, so OpenGL stays.
+  Cause upstream: AvaloniaUI/Avalonia#22528 (macOS synchronous UI-thread renders draw every dirty window, and an
+  animating one, here the speed graph, waits for `nextDrawable`). The owner decided (2026-12-03) to keep OpenGL
+  until a fix is merged and released; then retest Metal and drop the override if the stalls are gone. The fix that
+  landed instead is AvaloniaUI/Avalonia#23168 (skip the frame when `CAMetalLayer` has no drawable, via the private
+  `isDrawableAvailable`), merged to main 2026-12-09, labelled backport-candidate-12.2.x; not in a release yet
+  (latest 12.2.1, checked 2026-12-10). Retest with the first release that has it.
 - Single instance comes from LaunchServices: a magnet opened while the bundle runs goes to that process (checked: no
   second process). Not handled for `dotnet run` builds, nor `open -n`.
 - `MacNotifier` uses UserNotifications via the Objective-C runtime and only works in the .app bundle (no-op under

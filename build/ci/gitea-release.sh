@@ -5,7 +5,7 @@
 #
 # Needs GITEA_SERVER (https://git.example), GITEA_REPOSITORY (owner/name) and GITEA_TOKEN in the environment;
 # the workflow passes the Actions token. A tag with a suffix (v1.2.0-beta.1) becomes a pre-release. The notes come from
-# release-notes.sh: the version's CHANGELOG.md section, then the install instructions.
+# release-notes.sh: the version's CHANGELOG.md section.
 # Re-running replaces assets with the same name, so a failed release job can simply be run again.
 set -euo pipefail
 
