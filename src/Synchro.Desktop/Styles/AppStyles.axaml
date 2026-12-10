@@ -83,9 +83,11 @@
   </Style>
 
   <!-- Switches (used instead of checkboxes, except where a box must show "some of them"): room between the switch and
-       its label, and Material's off colours (the theme paints an off thumb in the text colour, near-black). -->
-  <Style Selector="ToggleSwitch /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Margin" Value="12,0,0,0" />
+       its label, and Material's off colours (the theme paints an off thumb in the text colour, near-black).
+       The room is the switch's Padding: since Material.Avalonia 3.22.1 the template binds the label's Margin to it,
+       which wins over a style on the template part. -->
+  <Style Selector="ToggleSwitch">
+    <Setter Property="Padding" Value="12,0,0,0" />
   </Style>
   <Style Selector="ToggleSwitch:unchecked /template/ Border#Thumb">
     <Setter Property="Background" Value="{DynamicResource SwitchOffThumbBrush}" />

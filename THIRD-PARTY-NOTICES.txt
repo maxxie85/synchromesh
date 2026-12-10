@@ -60,7 +60,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-Material.Avalonia 3.22.0 (with Material.Avalonia.DataGrid)
+Material.Avalonia 3.22.1 (with Material.Avalonia.DataGrid)
 License: MIT
 https://github.com/AvaloniaCommunity/Material.Avalonia
 ------------------------------------------------------------------------------
