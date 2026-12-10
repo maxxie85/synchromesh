@@ -156,7 +156,9 @@ Regenerate after visible UI changes.
 - macOS packaging is cross-built on Linux: `build/macos/package.sh` uses `codesign`/`hdiutil` on a Mac and
   `rcodesign`/`mkfs.hfsplus`/libdmg-hfsplus (`hfsplus`, `dmg`) on Linux. Tool versions and checksums are pinned in
   `build/ci/install-macos-packaging-tools.sh`.
-- Use `actions/upload-artifact@v4`/`download-artifact@v4` (GitHub retired v3).
+- Actions run on Node 24 (Node 20 is deprecated, 2026-12): `checkout@v7`, `setup-dotnet@v6`,
+  `upload-artifact@v7`, `download-artifact@v8`. Older majors run on Node 20 and make GitHub warn on every job. The
+  release job downloads every artifact into `dist`, one folder per artifact name; that still holds in v8.
 - `CHANGELOG.md` follows Keep a Changelog 1.1.0: user-facing changes go under `## [Unreleased]` with the change
   (Added / Changed / Deprecated / Removed / Fixed / Security), in plain language. A release renames that to
   `## [x.y.z] - YYYY-MM-DD`; `build/ci/changelog-notes.sh` prints a version's section (a `-dev` tag uses Unreleased),
